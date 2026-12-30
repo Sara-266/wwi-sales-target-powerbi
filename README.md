@@ -216,15 +216,14 @@ The corruption harness acts as a **QA test-data generator**, its manifest and ce
 
 Scored programmatically against the injector's answer key:
 
-| Rule | Target Corruption | Events | Exact / Recovered | Lossy / Unrecoverable | Visual Recovery |
-| :--- | :--- | ---: | ---: | ---: | :--- |
-| **C1** | City coordinates (geography hex, odd WKT, swapped lat/lon) | `1,560` | `1,053` exact | `507` lossy (precision rounded) | `███████░░░` |
-| **C2a** | Weight tokens embedded in item names | `81` | `81 / 81` | `0` | `██████████` |
-| **C2b** | Currency text embedded in unit price | `67` | `45 / 67` | `22` unrecoverable | `███████░░░` |
-| **C2c** | Credit-limit noise strings | `161` | `111 / 161` | `50` unrecoverable | `███████░░░` |
-| **C3** | Mixed date formats incl. Unix epoch (seconds / ms) | `119,243` | `119,243 / 119,243` | `0` | `██████████` |
-| **C4a–c** | Packed colour/size/branch metadata & T-Shirt casing | `176` | `176 / 176` | `0` | `██████████` |
-
+| Rule | Target Corruption | Events | Exact / Recovered | Lossy / Unrecoverable | Visual Share |
+| :--- | :--- | ---: | :--- | :--- | :--- |
+| **C1** | City coordinates (geography hex, odd WKT, swapped lat/lon) | `1,560` | `1,053 exact` | `507 lossy (precision rounded)` | ![67%](https://img.shields.io/badge/-67%25_blue-1f5fa5?style=flat) |
+| **C2a** | Weight tokens embedded in item names | `81` | `81 / 81` | `0` | ![100%](https://img.shields.io/badge/-100%25_green-1b7f4b?style=flat) |
+| **C2b** | Currency text embedded in unit price | `67` | `45 / 67` | `22 unrecoverable` | ![67%](https://img.shields.io/badge/-67%25_amber-b87314?style=flat) |
+| **C2c** | Credit-limit noise strings | `161` | `111 / 161` | `50 unrecoverable` | ![69%](https://img.shields.io/badge/-69%25_amber-b87314?style=flat) |
+| **C3** | Mixed date formats incl. Unix epoch (seconds / ms) | `119,243` | `119,243 / 119,243` | `0` | ![100%](https://img.shields.io/badge/-100%25_green-1b7f4b?style=flat) |
+| **C4a–c** | Packed colour/size/branch metadata & T-Shirt casing | `176` | `176 / 176` | `0` | ![100%](https://img.shields.io/badge/-100%25_green-1b7f4b?style=flat) |
 <sub>Bars show approximate visual proportion of exact/recovered events relative to each rule's total events.</sub>
 
 > **Automated Guardrails:**
