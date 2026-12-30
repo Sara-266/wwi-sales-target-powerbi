@@ -91,7 +91,7 @@ Rather than modelling clean sample extracts directly, the pipeline treats data q
 
 ### Page 1 — Executive Overview (2020)
 
-![Page 1 Executive Overview Dashboard](assets/dashboard_executive_overview.png)
+![Page 1 Executive Overview Dashboard](assets/dashboard_p1_executive_overview.png)
 
 - **Core KPIs (2020):** Revenue `$43.4M` (`+2.8%` vs PY) · Profit `$21.5M` · Margin `49.7%` · Quantity `2.31M` · `17,915` invoices · Avg invoice `$2,420`.
 - **Visuals:** Monthly revenue vs. same period last year · Like-for-like YoY comparison · Profit by sales territory · Revenue by state.
@@ -99,7 +99,7 @@ Rather than modelling clean sample extracts directly, the pipeline treats data q
 
 ### Page 2 — Target Performance (2020)
 
-![Page 2 Target Performance Dashboard](assets/dashboard_target_performance.png)
+![Page 2 Target Performance Dashboard](assets/dashboard_p2_target_performance.png)
 
 - **Plan vs. Actuals:** Full-year target `$50.95M` · Target to date `$41.35M` (Jan–Oct) · Actual `$43.36M` · Variance `+$2.01M` · Attainment `104.9%` (`0–120%` gauge).
 - **Visuals:** Monthly actual vs. plan · Variance by month · Buying-group scorecard · Automated **Data Gap Alert** surfacing missing target months (`Wingtip Toys` Oct, `Other` Jul).
