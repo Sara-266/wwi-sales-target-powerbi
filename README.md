@@ -224,7 +224,7 @@ Scored programmatically against the injector's answer key:
 | **C2c** | Credit-limit noise strings | `161` | `111 / 161` | `50 unrecoverable` | ![69%](https://img.shields.io/badge/-69%25_amber-b87314?style=flat) |
 | **C3** | Mixed date formats incl. Unix epoch (seconds / ms) | `119,243` | `119,243 / 119,243` | `0` | ![100%](https://img.shields.io/badge/-100%25_green-1b7f4b?style=flat) |
 | **C4a–c** | Packed colour/size/branch metadata & T-Shirt casing | `176` | `176 / 176` | `0` | ![100%](https://img.shields.io/badge/-100%25_green-1b7f4b?style=flat) |
-<sub>Bars show approximate visual proportion of exact/recovered events relative to each rule's total events.</sub>
+
 
 > **Automated Guardrails:**
 > - Zero cells outside designated Part 1 columns are modified.
