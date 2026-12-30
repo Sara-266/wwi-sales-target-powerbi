@@ -107,38 +107,23 @@ Rather than modelling clean sample extracts directly, the pipeline treats data q
 
 ### Analytical Highlights
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
+| Like-for-Like YoY Revenue Growth | Growth | Context |
+| :--- | ---: | :--- |
+| **2018** | `67.1%` | Prior-year baseline comparison |
+| **2019** | `10.8%` | Prior-year baseline comparison |
+| **2020 (through 22 Oct)** | `2.8%` | Capped at last invoice date for fair YoY |
 
-```mermaid
-xychart-beta
-    title "Like-for-Like YoY Revenue Growth (%)"
-    x-axis ["2018", "2019", "2020"]
-    y-axis "YoY %" 0 --> 75
-    bar [67.1, 10.8, 2.8]
-```
+> **Partial-year safeguard:** `Revenue PY` is capped at the last invoice date so 2020 (through 22 Oct) compares against the same window of 2019.
 
-<sub>Partial-year safeguard: <code>Revenue PY</code> is capped at the last invoice date so 2020 (through 22 Oct) compares against the same window of 2019.</sub>
+| 2020 Target vs. Actual (Buying-Group Basis) | Amount | Notes |
+| :--- | ---: | :--- |
+| **Target To Date (Jan–Oct)** | `$41.35M` | Includes only months with actuals |
+| **Actual Revenue (Target Basis)** | `$43.36M` | Variance: `+$2.01M` (`104.9%` attainment) |
+| **Full-Year Target** | `$50.95M` | Annual plan reference |
 
-    </td>
-    <td width="50%" valign="top">
+> **Target safeguard:** `Target To Date` counts only months with actuals (Jan–Oct) so future months do not dilute attainment. Blank targets (`Wingtip Toys` Oct, `Other` Jul) are flagged, not imputed.
 
-```mermaid
-xychart-beta
-    title "2020 Target vs. Actual ($M)"
-    x-axis ["Target To Date", "Actual", "Full-Year Target"]
-    y-axis "USD Millions" 0 --> 55
-    bar [41.35, 43.36, 50.95]
-```
-
-<sub><code>Target To Date</code> includes only months with actuals (Jan–Oct) so future months do not dilute attainment. Blank targets are flagged, not imputed.</sub>
-
-    </td>
-  </tr>
-</table>
-
-> **Note:** **2 of 4** dashboard pages are currently built. Pages 3 (customer & credit) and 4 (operations & data quality) are specified in the [Roadmap](#engineering-trade-offs--roadmap).
+> **Note:** **2 of 4** dashboard pages are currently built. Pages 3 (customer & credit) and 4 (operations & data quality) are listed in the [Roadmap](#engineering-trade-offs--roadmap).
 
 ---
 
