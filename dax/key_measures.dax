@@ -1,0 +1,251 @@
+// ============================================================================
+// WWI Sales & Target Performance - DAX measures (home table: Key_Measures)
+// Extracted verbatim from powerbi/wwi_project.pbix. 44 measures.
+// Model relationships (see README): DimDate[Date] -> FactSale[Invoice Date Key] (active),
+//   -> FactSale[Delivery Date Key] (inactive, used via USERELATIONSHIP), -> FactTargets2020[Target Date] (active).
+// No relationship exists between DimCustomer[Buying Group] and FactTargets2020[Buying Group]:
+//   target-vs-actual is bridged with TREATAS ("Other" -> "Unknown").
+// ============================================================================
+
+
+// ----------------------------------------------------------------------------
+// 01 · Core sales
+// ----------------------------------------------------------------------------
+
+Total Revenue = SUM ( FactSale[Total Excluding Tax] )
+
+Total Profit = SUM ( FactSale[Profit] )
+
+Profit Margin % = DIVIDE ( [Total Profit], [Total Revenue] )
+
+Total Quantity = SUM ( FactSale[Quantity] )
+
+Invoice Count = DISTINCTCOUNT ( FactSale[WWI Invoice ID] )
+
+Avg Invoice Value = DIVIDE ( [Total Revenue], [Invoice Count] )
+
+Active Customers = CALCULATE ( DISTINCTCOUNT ( FactSale[Customer Key] ), FactSale[Customer Key] <> 0 )
+
+Revenue % of Total = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED () ) )
+
+Chiller Items = SUM ( FactSale[Total Chiller Items] )
+
+Dry Items = SUM ( FactSale[Total Dry Items] )
+
+Chiller Share % = DIVIDE ( [Chiller Items], [Chiller Items] + [Dry Items] )
+
+
+// ----------------------------------------------------------------------------
+// 02 · Time intelligence
+// ----------------------------------------------------------------------------
+
+Revenue PY =
+VAR LastSale = CALCULATE ( MAX ( FactSale[Invoice Date Key] ), REMOVEFILTERS () )
+VAR CurrMin  = MIN ( DimDate[Date] )
+VAR CurrMax  = MIN ( MAX ( DimDate[Date] ), LastSale )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        REMOVEFILTERS ( DimDate ),
+        DATESBETWEEN ( DimDate[Date], EDATE ( CurrMin, -12 ), EDATE ( CurrMax, -12 ) )
+    )
+
+Revenue YoY % = DIVIDE ( [Total Revenue] - [Revenue PY], [Revenue PY] )
+
+
+// ----------------------------------------------------------------------------
+// 03 · Targets 2020
+// ----------------------------------------------------------------------------
+
+Sales Target = SUM ( FactTargets2020[Sales Target] )
+
+Actual Revenue (Target Basis) =
+VAR TargetYear = YEAR ( CALCULATE ( MIN ( FactTargets2020[Target Date] ), REMOVEFILTERS () ) )
+VAR Groups =
+    SELECTCOLUMNS (
+        VALUES ( FactTargets2020[Buying Group] ),
+        "BG", IF ( FactTargets2020[Buying Group] = "Other", "Unknown", FactTargets2020[Buying Group] )
+    )
+RETURN
+    CALCULATE (
+        [Total Revenue],
+        TREATAS ( Groups, DimCustomer[Buying Group] ),
+        KEEPFILTERS ( DimDate[Year] = TargetYear )
+    )
+
+Target To Date =     SUMX ( VALUES ( DimDate[Month Number] ), IF ( [Actual Revenue (Target Basis)] > 0, [Sales Target] ) )
+
+Target Variance = [Actual Revenue (Target Basis)] - [Target To Date]
+
+Target Attainment % = DIVIDE ( [Actual Revenue (Target Basis)], [Target To Date] )
+
+
+// ----------------------------------------------------------------------------
+// 04 · Customer & credit
+// ----------------------------------------------------------------------------
+
+Customer Rank =
+IF (
+    SELECTEDVALUE ( DimCustomer[Customer Key] ) = 0,
+    BLANK (),
+    RANKX (
+        FILTER ( ALLSELECTED ( DimCustomer[Customer], DimCustomer[Customer Key] ), DimCustomer[Customer Key] <> 0 ),
+        [Total Revenue], , DESC, DENSE
+    )
+)
+
+Credit Limit (Active Customers) =
+SUMX (
+    FILTER ( VALUES ( DimCustomer[Customer Key] ), DimCustomer[Customer Key] <> 0 && [Total Revenue] > 0 ),
+    CALCULATE ( MAX ( DimCustomer[Credit Limit] ) )
+)
+
+Credit Utilization % =
+VAR Billed =
+    CALCULATE ( SUM ( FactSale[Total Including Tax] ), DimCustomer[Customer Key] <> 0 )
+RETURN
+    DIVIDE ( Billed, [Credit Limit (Active Customers)] )
+
+
+// ----------------------------------------------------------------------------
+// 05 · Logistics & operations
+// ----------------------------------------------------------------------------
+
+Salesperson Rank =
+IF (
+    SELECTEDVALUE ( DimEmployee[Employee Key] ) = 0,
+    BLANK (),
+    RANKX (
+        FILTER ( ALLSELECTED ( DimEmployee[Employee], DimEmployee[Employee Key] ), DimEmployee[Employee Key] <> 0 ),
+        [Total Revenue], , DESC, DENSE
+    )
+)
+
+Revenue by Delivery Date =     CALCULATE ( [Total Revenue], USERELATIONSHIP ( DimDate[Date], FactSale[Delivery Date Key] ) )
+
+Avg Delivery Lead Time (Days) =
+AVERAGEX (
+    FILTER ( FactSale, NOT ISBLANK ( FactSale[Invoice Date Key] ) && NOT ISBLANK ( FactSale[Delivery Date Key] ) ),
+    DATEDIFF ( FactSale[Invoice Date Key], FactSale[Delivery Date Key], DAY )
+)
+
+
+// ----------------------------------------------------------------------------
+// 06 · Data quality
+// ----------------------------------------------------------------------------
+
+Total Sale Rows = COUNTROWS ( FactSale )
+
+Orphan Key Rows = CALCULATE ( COUNTROWS ( FactSale ), FactSale[Orphan Key Flag] = TRUE () )
+
+Orphan Key Rows % = DIVIDE ( [Orphan Key Rows], [Total Sale Rows] )
+
+Unknown Customer Rows = CALCULATE ( COUNTROWS ( FactSale ), DimCustomer[Customer Key] = 0 )
+
+Unknown Customer Revenue % =     DIVIDE ( CALCULATE ( [Total Revenue], DimCustomer[Customer Key] = 0 ), [Total Revenue] )
+
+Unknown Salesperson Rows = CALCULATE ( COUNTROWS ( FactSale ), DimEmployee[Employee Key] = 0 )
+
+Unknown City Rows = CALCULATE ( COUNTROWS ( FactSale ), DimCity[City Key] = 0 )
+
+Unknown Stock Item Rows = CALCULATE ( COUNTROWS ( FactSale ), DimStockItem[Stock Item Key] = -1 )
+
+Rows Missing Delivery Date = CALCULATE ( COUNTROWS ( FactSale ), FactSale[Delivery Date Key] = BLANK () )
+
+Rows Missing Invoice Date = CALCULATE ( COUNTROWS ( FactSale ), FactSale[Invoice Date Key] = BLANK () )
+
+
+// ----------------------------------------------------------------------------
+// 07 · Presentation helpers (labels, gap alerts, conditional-format colours)
+// ----------------------------------------------------------------------------
+
+Revenue YoY Label =
+VAR v = [Revenue YoY %]
+RETURN
+IF(
+    ISBLANK(v),
+    BLANK(),
+    IF(v >= 0, "▲ ", "▼ ") & FORMAT(ABS(v), "0.0%") & " vs PY"
+)
+
+Revenue Last Point =
+VAR LastMonth = EOMONTH ( CALCULATE ( MAX ( FactSale[Invoice Date Key] ), REMOVEFILTERS () ), 0 )
+RETURN 
+IF ( EOMONTH ( MAX ( DimDate[Date] ), 0 ) = LastMonth, [Total Revenue] )
+
+Sales Target Note = "Full-year plan, 12 months"
+
+Target Gap Months =
+CONCATENATEX (
+    FILTER ( VALUES ( DimDate[Month Number] ), ISBLANK ( [Sales Target] ) ),
+    FORMAT ( DATE ( 2000, DimDate[Month Number], 1 ), "mmm" ),
+    ", ",
+    DimDate[Month Number], ASC
+)
+
+Actual Gap Months =
+VAR LastInvoiceMonth =
+    MONTH ( CALCULATE ( MAX ( FactSale[Invoice Date Key] ), REMOVEFILTERS ( FactSale ) ) )
+RETURN
+    CONCATENATEX (
+        FILTER (
+            VALUES ( DimDate[Month Number] ),
+            DimDate[Month Number] <= LastInvoiceMonth
+                && ISBLANK ( [Actual Revenue (Target Basis)] )
+        ),
+        FORMAT ( DATE ( 2000, DimDate[Month Number], 1 ), "mmm" ),
+        ", ",
+        DimDate[Month Number], ASC
+    )
+
+Data Gap Alert =
+VAR T = [Target Gap Months]
+VAR A = [Actual Gap Months]
+RETURN
+    IF (
+        T = "" && A = "",
+        "No data gaps in the selected period",
+        "⚠ "
+            & IF ( T <> "", "Target blank: " & T, "" )
+            & IF ( T <> "" && A <> "", " | ", "" )
+            & IF ( A <> "", "Actual blank: " & A, "" )
+    )
+
+Data Gap Color =
+IF (
+    [Data Gap Alert] = "No data gaps in the selected period",
+    "#1E9E6A",
+    "#E8A23B"
+)
+
+Attainment Color =
+VAR v = [Target Attainment %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( v ), "#CBD5E1",
+        v >= 1, "#1E9E6A",
+        v >= 0.9, "#E8A23B",
+        "#D9534F"
+    )
+
+Variance Color =
+VAR v = [Target Variance]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( v ), "#CBD5E1",
+        v >= 0, "#1E9E6A",
+        "#D9534F"
+    )
+
+Scorecard Attainment Color =
+VAR v = [Target Attainment %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( v ), "#CBD5E1",
+        v >= 1, "#1E9E6A",
+        v >= 0.9, "#E8A23B",
+        "#D9534F"
+    )

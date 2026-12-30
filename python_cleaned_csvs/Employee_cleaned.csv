@@ -1,0 +1,15 @@
+Employee Key ,Parent Employee Key,Employee,Title,Email ,Valid From,Valid To
+3,4,Hudson Onslow,SALESPERSON,hudson.onslow@wideworldimporters.com,2014-10-14 00:00:00,################
+4,19,  Isabella Rupp,Manager   ,isabella.rupp@wideworldimporters.com,2013-10-11 00:00:00,################
+6,4,Sophia Hinton,Sales Rep,sophia.hinton@wideworldimporters.com,2015-10-09 00:00:00,9999-12-31 23:59:59
+7,4,AmY TrEfL,Sales Person,N/A,2015-09-09 00:00:00,9999-12-31 23:59:59
+8,12,Anthony  Grosse,SALESPERSON,anthony.grosse@wideworldimporters.com,2013-10-17 00:00:00,9999-12-31 23:59:59
+12,19,Henry  Forlonge,Manager   ,henry.forlonge@wideworldimporters.com,2014-09-14 00:00:00,################
+12,19,Henry  Forlonge,Manager   ,henry.forlonge@wideworldimporters.com,2014-09-14 00:00:00,################
+13,12,Hudson Hollinworth,salesperson,HUDSON.HOLLINWORTH@WIDEWORLDIMPORTERS.COM,2014-02-03 00:00:00,9999-12-31 23:59:59
+14,20,lily code,Sales Person,LILY.CODE@WIDEWORLDIMPORTERS.COM,2014-09-12 00:00:00,################
+15,20,Taj Shand,Sales Rep,taj.shand@wideworldimporters.com,2015-01-21 00:00:00,################
+16,20,Archer Lamble,Salesperson,archer.lamble@wideworldimporters.com,2013-12-17 00:00:00,9999-12-31 23:59:59
+19,,Jai Shand,Director,jai.shand@wideworldimporters.com,2015-01-02 00:00:00,################
+14,20,lily code,Sales Person,LILY.CODE@WIDEWORLDIMPORTERS.COM,2014-09-12 00:00:00,################
+20,19,jAcK PoTtEr,MANAGER,jack.potter@wideworldimporters.com,2013-11-15 00:00:00,################

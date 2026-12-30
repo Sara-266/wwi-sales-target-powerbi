@@ -1,0 +1,1175 @@
+{
+  "seed": 20261125,
+  "output_dir": "out_test",
+  "inputs": {
+    "Sale": {
+      "rows": 228265,
+      "sha256": "302bbff618e755b2bf1b2c4c8f62ff722f7246b6a997c91c36803dd5b20251f5",
+      "path": "src/Sale.csv"
+    },
+    "Targets_for_2020": {
+      "rows": null,
+      "sha256": "0eb500f56caf14f641793dc0c37df34a88b066d0842cc26775ddc3f2d887969a",
+      "path": "src/Targets_for_2020.csv"
+    },
+    "City": {
+      "rows": 2599,
+      "sha256": "5ce9f6dd469b63c8ade91f5f37118ff78d90d9e8ad1bb6e910bc0d21553fe62c",
+      "path": "src/City.csv"
+    },
+    "Employee": {
+      "rows": 13,
+      "sha256": "377661c287bd24af8fcdf9f4cf4e6ba846b88742feaaaba06769f0c3a2c8e260",
+      "path": "src/Employee.csv"
+    },
+    "State_Province": {
+      "rows": 50,
+      "sha256": "44589551566b814292b1ddad87e5a3257e332902219bc0c8d62b627bf3a8226b",
+      "path": "src/State_Province.csv"
+    },
+    "Customer": {
+      "rows": 403,
+      "sha256": "0abb63635c9f1fdd15dd4f4b747bf043acabe1fbd3aee8c7f86faa3ed9454152",
+      "path": "src/Customer.csv"
+    },
+    "Stock_Item": {
+      "rows": 672,
+      "sha256": "ce2f3d7b9d34d4ea37cdd14350173f243bbc2be530c09fc5469b4615880a69b4",
+      "path": "src/Stock_Item.csv"
+    },
+    "Date": {
+      "rows": 2192,
+      "sha256": "90d3004213cda4c89df697fef827fdc0a6dd84df2ce5619b2ad28b35a8fa15c2",
+      "path": "src/Date.csv"
+    }
+  },
+  "outputs": {
+    "Sale_corrupted.csv": {
+      "rows": 232830,
+      "columns": [
+        "Sale Key",
+        "City Key",
+        "Customer Key",
+        "Stock Item Key",
+        "Invoice Date Key",
+        "Delivery Date Key",
+        "Salesperson Key",
+        "WWI Invoice ID",
+        "Quantity",
+        "Unit Price",
+        "Tax Rate",
+        "Total Excluding Tax",
+        "Tax Amount",
+        "Profit",
+        "Total Including Tax",
+        "Total Dry Items",
+        "Total Chiller Items"
+      ],
+      "sha256": "ea1727b9433d349a96d70916308b89f2ca3478c7cf6632955069992352a1f067",
+      "bom": true
+    },
+    "City_corrupted.csv": {
+      "rows": 2651,
+      "columns": [
+        "City Key",
+        "City",
+        "Location",
+        "State Province Key"
+      ],
+      "sha256": "a0561534b51308a7a1f7f859f6cb2b0d7862893b38a632a7ca6ddc22aa9088dd",
+      "bom": true
+    },
+    "Customer_corrupted.csv": {
+      "rows": 418,
+      "columns": [
+        "Customer Key",
+        "Customer",
+        "Bill To Customer",
+        "Category",
+        "Buying Group",
+        "Primary Contact",
+        "Postal Code",
+        "Credit Limit"
+      ],
+      "sha256": "2048fc36cc0c49bf54d62123422b9ca64c7fc845e28f85f762100b09d817caa5",
+      "bom": true
+    },
+    "Stock_Item_corrupted.csv": {
+      "rows": 692,
+      "columns": [
+        "Stock Item Key",
+        "Stock Item",
+        "Color",
+        "Selling Package",
+        "Buying Package",
+        "Brand",
+        "Size",
+        "Is Chiller Stock",
+        "Unit Price"
+      ],
+      "sha256": "628b1185e6490f04e86cf23b0d9d799de33892774a6be3e9211014c62f4988a3",
+      "bom": true
+    },
+    "Employee_corrupted.csv": {
+      "rows": 14,
+      "columns": [
+        "Employee Key",
+        "Parent Employee Key",
+        "Employee",
+        "Title",
+        "Email",
+        "Valid From",
+        "Valid To"
+      ],
+      "sha256": "ac73ffc3415219b86b489e4c35ac6a734dc3c61b7ecf875e08b99814e1fdabda",
+      "bom": false
+    },
+    "State_Province_corrupted.csv": {
+      "rows": 53,
+      "columns": [
+        "State Province Key",
+        "State Province",
+        "Country",
+        "Continent",
+        "Sales Territory",
+        "Region",
+        "Subregion"
+      ],
+      "sha256": "3e0790cb845d8135e48f311a35e1f766b4285660c311ddcf86028ce115680870",
+      "bom": true
+    },
+    "Date_corrupted.csv": {
+      "rows": 2189,
+      "columns": [
+        "Date",
+        "Month",
+        "Month Number",
+        "Quarter",
+        "Year",
+        "ISO Week Number"
+      ],
+      "sha256": "ae87a85f7d30b3c5644f9d91f116d1a6c2a35120613c912e08c8f4ef1f440e30",
+      "bom": false
+    },
+    "Targets_for_2020_corrupted.csv": {
+      "rows": 5,
+      "columns": [
+        "Buying Group",
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+        "Year Target"
+      ],
+      "banner_lines": 4,
+      "sha256": "3c8e64c6b12ca6540f0f330e991c6f65f6e05ca83696f47e4afbd579791cef25",
+      "bom": true
+    }
+  },
+  "corruptions": [
+    {
+      "id": "A1",
+      "part": "Part 2A",
+      "name": "Leading, trailing and extra inner whitespace",
+      "table": "City",
+      "columns": [
+        "City"
+      ],
+      "rows_affected": 156,
+      "fields_affected": 156,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Leading / trailing spaces, tabs-free double spaces inside values ('  California ', 'Tailspin  Toys').",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A1",
+      "part": "Part 2A",
+      "name": "Leading, trailing and extra inner whitespace",
+      "table": "Customer",
+      "columns": [
+        "Bill To Customer",
+        "Buying Group",
+        "Category",
+        "Customer",
+        "Primary Contact"
+      ],
+      "rows_affected": 113,
+      "fields_affected": 128,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Leading / trailing spaces, tabs-free double spaces inside values ('  California ', 'Tailspin  Toys').",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A1",
+      "part": "Part 2A",
+      "name": "Leading, trailing and extra inner whitespace",
+      "table": "Employee",
+      "columns": [
+        "Employee",
+        "Title"
+      ],
+      "rows_affected": 3,
+      "fields_affected": 5,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Leading / trailing spaces, tabs-free double spaces inside values ('  California ', 'Tailspin  Toys').",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A1",
+      "part": "Part 2A",
+      "name": "Leading, trailing and extra inner whitespace",
+      "table": "State_Province",
+      "columns": [
+        "Country",
+        "Sales Territory",
+        "State Province"
+      ],
+      "rows_affected": 10,
+      "fields_affected": 12,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Leading / trailing spaces, tabs-free double spaces inside values ('  California ', 'Tailspin  Toys').",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A1",
+      "part": "Part 2A",
+      "name": "Leading, trailing and extra inner whitespace",
+      "table": "Stock_Item",
+      "columns": [
+        "Color",
+        "Selling Package",
+        "Size",
+        "Stock Item"
+      ],
+      "rows_affected": 115,
+      "fields_affected": 121,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Leading / trailing spaces, tabs-free double spaces inside values ('  California ', 'Tailspin  Toys').",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A2",
+      "part": "Part 2A",
+      "name": "Inconsistent text casing",
+      "table": "City",
+      "columns": [
+        "City"
+      ],
+      "rows_affected": 156,
+      "fields_affected": 156,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UPPER, lower and irregular (aLaBaMa) casing in text values.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A2",
+      "part": "Part 2A",
+      "name": "Inconsistent text casing",
+      "table": "Customer",
+      "columns": [
+        "Buying Group",
+        "Category",
+        "Customer"
+      ],
+      "rows_affected": 60,
+      "fields_affected": 64,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UPPER, lower and irregular (aLaBaMa) casing in text values.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A2",
+      "part": "Part 2A",
+      "name": "Inconsistent text casing",
+      "table": "Date",
+      "columns": [
+        "Month",
+        "Quarter"
+      ],
+      "rows_affected": 217,
+      "fields_affected": 219,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UPPER, lower and irregular (aLaBaMa) casing in text values.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A2",
+      "part": "Part 2A",
+      "name": "Inconsistent text casing",
+      "table": "Employee",
+      "columns": [
+        "Email",
+        "Employee"
+      ],
+      "rows_affected": 4,
+      "fields_affected": 5,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UPPER, lower and irregular (aLaBaMa) casing in text values.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A2",
+      "part": "Part 2A",
+      "name": "Inconsistent text casing",
+      "table": "State_Province",
+      "columns": [
+        "Sales Territory",
+        "State Province"
+      ],
+      "rows_affected": 16,
+      "fields_affected": 16,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UPPER, lower and irregular (aLaBaMa) casing in text values.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A2",
+      "part": "Part 2A",
+      "name": "Inconsistent text casing",
+      "table": "Stock_Item",
+      "columns": [
+        "Color",
+        "Selling Package"
+      ],
+      "rows_affected": 61,
+      "fields_affected": 67,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UPPER, lower and irregular (aLaBaMa) casing in text values.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "City",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 52,
+      "fields_affected": 0,
+      "row_level_events": 52,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "Customer",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 16,
+      "fields_affected": 0,
+      "row_level_events": 16,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "Date",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 10,
+      "fields_affected": 0,
+      "row_level_events": 10,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "Employee",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 2,
+      "fields_affected": 0,
+      "row_level_events": 2,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "Sale",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 4565,
+      "fields_affected": 0,
+      "row_level_events": 4565,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "State_Province",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 3,
+      "fields_affected": 0,
+      "row_level_events": 3,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "Stock_Item",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 20,
+      "fields_affected": 0,
+      "row_level_events": 20,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A3",
+      "part": "Part 2A",
+      "name": "Duplicate records",
+      "table": "Targets_for_2020",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 1,
+      "fields_affected": 0,
+      "row_level_events": 1,
+      "file_level_events": 0,
+      "description": "Exact duplicate rows: Sale as a double-loaded batch appended at the end, other tables at random positions.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A4",
+      "part": "Part 2A",
+      "name": "Missing values and sentinel tokens",
+      "table": "City",
+      "columns": [
+        "Location"
+      ],
+      "rows_affected": 16,
+      "fields_affected": 16,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Real values replaced by '', NULL, None, N/A or Not Specified; existing 'N/A' cells re-spelled with the other four tokens.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A4",
+      "part": "Part 2A",
+      "name": "Missing values and sentinel tokens",
+      "table": "Customer",
+      "columns": [
+        "Bill To Customer",
+        "Buying Group",
+        "Category",
+        "Postal Code",
+        "Primary Contact"
+      ],
+      "rows_affected": 58,
+      "fields_affected": 60,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Real values replaced by '', NULL, None, N/A or Not Specified; existing 'N/A' cells re-spelled with the other four tokens.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A4",
+      "part": "Part 2A",
+      "name": "Missing values and sentinel tokens",
+      "table": "Date",
+      "columns": [
+        "ISO Week Number"
+      ],
+      "rows_affected": 44,
+      "fields_affected": 44,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Real values replaced by '', NULL, None, N/A or Not Specified; existing 'N/A' cells re-spelled with the other four tokens.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A4",
+      "part": "Part 2A",
+      "name": "Missing values and sentinel tokens",
+      "table": "Employee",
+      "columns": [
+        "Email"
+      ],
+      "rows_affected": 1,
+      "fields_affected": 1,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Real values replaced by '', NULL, None, N/A or Not Specified; existing 'N/A' cells re-spelled with the other four tokens.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A4",
+      "part": "Part 2A",
+      "name": "Missing values and sentinel tokens",
+      "table": "State_Province",
+      "columns": [
+        "Continent",
+        "Region",
+        "Sales Territory",
+        "Subregion"
+      ],
+      "rows_affected": 10,
+      "fields_affected": 12,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Real values replaced by '', NULL, None, N/A or Not Specified; existing 'N/A' cells re-spelled with the other four tokens.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A4",
+      "part": "Part 2A",
+      "name": "Missing values and sentinel tokens",
+      "table": "Stock_Item",
+      "columns": [
+        "Brand",
+        "Buying Package",
+        "Color",
+        "Selling Package",
+        "Size"
+      ],
+      "rows_affected": 458,
+      "fields_affected": 576,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Real values replaced by '', NULL, None, N/A or Not Specified; existing 'N/A' cells re-spelled with the other four tokens.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A4",
+      "part": "Part 2A",
+      "name": "Missing values and sentinel tokens",
+      "table": "Targets_for_2020",
+      "columns": [
+        "July",
+        "October"
+      ],
+      "rows_affected": 2,
+      "fields_affected": 2,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Real values replaced by '', NULL, None, N/A or Not Specified; existing 'N/A' cells re-spelled with the other four tokens.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "City",
+      "columns": [
+        "(file)",
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 2,
+      "row_level_events": 0,
+      "file_level_events": 1,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "Customer",
+      "columns": [
+        "(file)",
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 3,
+      "row_level_events": 0,
+      "file_level_events": 1,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "Date",
+      "columns": [
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 2,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "Employee",
+      "columns": [
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 2,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "Sale",
+      "columns": [
+        "(file)",
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 3,
+      "row_level_events": 0,
+      "file_level_events": 1,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "State_Province",
+      "columns": [
+        "(file)",
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 2,
+      "row_level_events": 0,
+      "file_level_events": 1,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "Stock_Item",
+      "columns": [
+        "(file)",
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 3,
+      "row_level_events": 0,
+      "file_level_events": 1,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "A5",
+      "part": "Part 2A",
+      "name": "File and header damage",
+      "table": "Targets_for_2020",
+      "columns": [
+        "(file)",
+        "(header)"
+      ],
+      "rows_affected": 0,
+      "fields_affected": 2,
+      "row_level_events": 0,
+      "file_level_events": 1,
+      "description": "UTF-8 BOM glued to the first column name in 6 files; trailing spaces, double spaces and case changes in selected headers.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "B1",
+      "part": "Part 2B",
+      "name": "Targets sheet layout and content",
+      "table": "Targets_for_2020",
+      "columns": [
+        "(banner)",
+        "August",
+        "Buying Group",
+        "December",
+        "February",
+        "March",
+        "May",
+        "Year Target"
+      ],
+      "rows_affected": 6,
+      "fields_affected": 9,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Wide layout with 12 month columns + Year Target, banner rows above the header, a 'Buying Group Total' row that double-counts if not removed; plus label noise, numbers stored as text, blank months, one Year Target that does not equal its months, one duplicated group row.",
+      "intended_remediation": "Power Query",
+      "parameters": {
+        "layout": "wide: 12 month columns + Year Target",
+        "total_row_kept": "Buying Group Total (double-counts if not removed)"
+      }
+    },
+    {
+      "id": "B2a",
+      "part": "Part 2B",
+      "name": "Orphaned foreign keys in Sale",
+      "table": "Sale",
+      "columns": [
+        "City Key",
+        "Customer Key",
+        "Salesperson Key",
+        "Stock Item Key"
+      ],
+      "rows_affected": 1363,
+      "fields_affected": 1368,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Keys that do not exist in the dimension (and are not the 0 Unknown member).",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "B2b",
+      "part": "Part 2B",
+      "name": "Delivery dates as varied text",
+      "table": "Sale",
+      "columns": [
+        "Delivery Date Key"
+      ],
+      "rows_affected": 27392,
+      "fields_affected": 27392,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "ISO text variants: 'yyyy-MM-dd', 'yyyy-MM-ddTHH:mm:ss', 'yyyy/MM/dd'.",
+      "intended_remediation": "Power Query",
+      "parameters": {
+        "Delivery Date Key format mix": {
+          "ISO_date": 13882,
+          "ISO_T": 8133,
+          "YYYY/MM/DD": 5377
+        }
+      }
+    },
+    {
+      "id": "B2c",
+      "part": "Part 2B",
+      "name": "Blank invoice dates recoverable from sibling lines",
+      "table": "Sale",
+      "columns": [
+        "Invoice Date Key"
+      ],
+      "rows_affected": 913,
+      "fields_affected": 913,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Invoice date blanked on ONE line of an invoice that has other lines (the siblings still carry the date).",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "B3",
+      "part": "Part 2B",
+      "name": "Key 0 / Unknown member row removed or corrupted",
+      "table": "Customer",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 1,
+      "fields_affected": 0,
+      "row_level_events": 1,
+      "file_level_events": 0,
+      "description": "Customer and Employee: the key-0 row is deleted (sales on key 0 then show as (Blank)). Stock_Item: the key-0 row is re-keyed to -1.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "B3",
+      "part": "Part 2B",
+      "name": "Key 0 / Unknown member row removed or corrupted",
+      "table": "Employee",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 1,
+      "fields_affected": 0,
+      "row_level_events": 1,
+      "file_level_events": 0,
+      "description": "Customer and Employee: the key-0 row is deleted (sales on key 0 then show as (Blank)). Stock_Item: the key-0 row is re-keyed to -1.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "B3",
+      "part": "Part 2B",
+      "name": "Key 0 / Unknown member row removed or corrupted",
+      "table": "Stock_Item",
+      "columns": [
+        "Stock Item Key"
+      ],
+      "rows_affected": 1,
+      "fields_affected": 1,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Customer and Employee: the key-0 row is deleted (sales on key 0 then show as (Blank)). Stock_Item: the key-0 row is re-keyed to -1.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "B5",
+      "part": "Part 2B",
+      "name": "Date calendar truncated and gapped",
+      "table": "Date",
+      "columns": [
+        "(row)"
+      ],
+      "rows_affected": 13,
+      "fields_affected": 0,
+      "row_level_events": 13,
+      "file_level_events": 0,
+      "description": "31-Dec removed in 2017, 2019 and 2021 (calendar 'ends' on 30-Dec) plus 10 further missing days.",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "B6",
+      "part": "Part 2B",
+      "name": "Employee Valid To hashes and job-title variants",
+      "table": "Employee",
+      "columns": [
+        "Title",
+        "Valid To"
+      ],
+      "rows_affected": 11,
+      "fields_affected": 15,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Valid To for current records shown as '################' (an Excel column-too-narrow artefact saved as text); Title spelled several ways. Valid From / Valid To are SYNTHETIC columns (absent from the source).",
+      "intended_remediation": "Power Query",
+      "parameters": {}
+    },
+    {
+      "id": "C1",
+      "part": "Part 1",
+      "name": "Geographic coordinates re-encoded",
+      "table": "City",
+      "columns": [
+        "Location"
+      ],
+      "rows_affected": 1560,
+      "fields_affected": 1560,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "~40 % of rows become SQL Server geography WKB hex (0xE6100000010C + latitude + longitude, little-endian IEEE-754 doubles); ~20 % become irregular WKT (rounded, lower-case, missing/extra spaces); ~0.5 % have longitude and latitude swapped. The remaining ~40 % keep the original 'POINT (lon lat)' text.",
+      "intended_remediation": "Python",
+      "parameters": {
+        "wkb_hex_rows": 1040
+      }
+    },
+    {
+      "id": "C2a",
+      "part": "Part 1",
+      "name": "Weights with mixed units embedded in item names",
+      "table": "Stock_Item",
+      "columns": [
+        "Stock Item"
+      ],
+      "rows_affected": 81,
+      "fields_affected": 81,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Weight tokens in g / kg / lb(s) / oz, with and without a space, appended to or inserted into product names.",
+      "intended_remediation": "Python",
+      "parameters": {}
+    },
+    {
+      "id": "C2b",
+      "part": "Part 1",
+      "name": "Currency symbols and text inside a numeric price field",
+      "table": "Stock_Item",
+      "columns": [
+        "Unit Price"
+      ],
+      "rows_affected": 67,
+      "fields_affected": 67,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "'$45.00 USD', 'USD 45', '1.899,00' (European), '$1,899.00', plus malformed tokens '? 100,000.00', '? -', 'TBD'. The last three destroy the value (unrecoverable by design).",
+      "intended_remediation": "Python",
+      "parameters": {
+        "destroyed_values": 22
+      }
+    },
+    {
+      "id": "C2c",
+      "part": "Part 1",
+      "name": "Currency symbols, text and delimiters inside Credit Limit",
+      "table": "Customer",
+      "columns": [
+        "Credit Limit"
+      ],
+      "rows_affected": 161,
+      "fields_affected": 161,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Credit Limit does not exist in the source Customer file, so a SYNTHETIC numeric column is added first (see skipped_or_synthetic), then ~40 % of it is damaged: '$100,000.00', '100,000 USD', '100.000,00', '100 000', '100K', '? 100,000.00', '? -', 'N/A'.",
+      "intended_remediation": "Python",
+      "parameters": {
+        "style_counts": {
+          "$100,000.00": 27,
+          "100,000 USD": 26,
+          "100.000,00 (EU)": 27,
+          "100 000": 17,
+          "100K": 14,
+          "'? 100,000.00' (value destroyed)": 19,
+          "'? -' (value destroyed)": 18,
+          "N/A (value destroyed)": 13
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "part": "Part 1",
+      "name": "Mixed date formats and Unix epoch timestamps",
+      "table": "Date",
+      "columns": [
+        "Date"
+      ],
+      "rows_affected": 545,
+      "fields_affected": 545,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "ISO 'yyyy-MM-dd HH:mm:ss' (original) mixed with M/D/YYYY (month first, no zero padding), DD-Mon-YYYY, ISO date-only text, epoch seconds (10 digits) and epoch milliseconds (13 digits), all at UTC midnight.",
+      "intended_remediation": "Python",
+      "parameters": {
+        "Date format mix": {
+          "M/D/YYYY": 160,
+          "DD-Mon-YYYY": 138,
+          "ISO_date": 65,
+          "epoch_s": 119,
+          "epoch_ms": 63
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "part": "Part 1",
+      "name": "Mixed date formats and Unix epoch timestamps",
+      "table": "Sale",
+      "columns": [
+        "Delivery Date Key",
+        "Invoice Date Key"
+      ],
+      "rows_affected": 103645,
+      "fields_affected": 118698,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "ISO 'yyyy-MM-dd HH:mm:ss' (original) mixed with M/D/YYYY (month first, no zero padding), DD-Mon-YYYY, ISO date-only text, epoch seconds (10 digits) and epoch milliseconds (13 digits), all at UTC midnight.",
+      "intended_remediation": "Python",
+      "parameters": {
+        "Invoice Date Key format mix": {
+          "M/D/YYYY": 22879,
+          "DD-Mon-YYYY": 18456,
+          "ISO_date": 6755,
+          "epoch_s": 13577,
+          "epoch_ms": 6813
+        },
+        "Delivery Date Key format mix": {
+          "M/D/YYYY": 16549,
+          "DD-Mon-YYYY": 13508,
+          "ISO_date": 4998,
+          "epoch_s": 10180,
+          "epoch_ms": 4983
+        }
+      }
+    },
+    {
+      "id": "C4a",
+      "part": "Part 1",
+      "name": "Colour / size metadata packed into item names in five styles",
+      "table": "Stock_Item",
+      "columns": [
+        "Stock Item"
+      ],
+      "rows_affected": 72,
+      "fields_affected": 72,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "The source already stores colour and size as 'Halloween zombie mask (Light Brown) XL'; ~30 % of such names are re-written as '(Light Brown, XL)', '(Light Brown XL)', '[Light Brown] XL', '(Light Brown) - XL' or 'XL (Light Brown)'.",
+      "intended_remediation": "Python",
+      "parameters": {}
+    },
+    {
+      "id": "C4b",
+      "part": "Part 1",
+      "name": "T-Shirt protection cases",
+      "table": "Stock_Item",
+      "columns": [
+        "Stock Item"
+      ],
+      "rows_affected": 44,
+      "fields_affected": 44,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "Existing 't-shirt' items get casing variants (T-Shirt, T-shirt, T-SHIRT, t-Shirt); a share also swap '(Colour)' for ' - Colour' so a naive 'remove every dash' rule would break the hyphen inside T-Shirt.",
+      "intended_remediation": "Python",
+      "parameters": {}
+    },
+    {
+      "id": "C4c",
+      "part": "Part 1",
+      "name": "Customer branch metadata in parentheses, drifting styles",
+      "table": "Customer",
+      "columns": [
+        "Customer"
+      ],
+      "rows_affected": 60,
+      "fields_affected": 60,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "'Tailspin Toys (Sylvanite, MT)' re-written as '( Sylvanite , MT )', '[Sylvanite, MT]', 'Tailspin Toys - Sylvanite, MT', or with a lower-case state '(Sylvanite, mt)'.",
+      "intended_remediation": "Python",
+      "parameters": {}
+    },
+    {
+      "id": "S1",
+      "part": "Synthetic",
+      "name": "Synthetic column added",
+      "table": "Customer",
+      "columns": [
+        "Credit Limit"
+      ],
+      "rows_affected": 1,
+      "fields_affected": 1,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "A column needed by the brief but absent from the source was generated.",
+      "intended_remediation": "n/a",
+      "parameters": {}
+    },
+    {
+      "id": "S1",
+      "part": "Synthetic",
+      "name": "Synthetic column added",
+      "table": "Employee",
+      "columns": [
+        "Valid From, Valid To"
+      ],
+      "rows_affected": 1,
+      "fields_affected": 1,
+      "row_level_events": 0,
+      "file_level_events": 0,
+      "description": "A column needed by the brief but absent from the source was generated.",
+      "intended_remediation": "n/a",
+      "parameters": {}
+    }
+  ],
+  "skipped_or_synthetic": [
+    {
+      "item": "Customer.Credit Limit",
+      "status": "synthetic",
+      "detail": "Not present in Customer.csv; generated from 8 seeded tiers (5,000 - 250,000) so the Credit Limit corruptions have a clean truth to be compared with (original values are in corruption_cell_log.csv)."
+    },
+    {
+      "item": "Stock_Item.Photo / Employee.Photo",
+      "status": "absent",
+      "detail": "The brief mentions photo attributes; neither file has a Photo column. Sentinel tokens were applied to Color, Size, Brand and the package columns instead."
+    },
+    {
+      "item": "Employee.Valid From / Valid To",
+      "status": "synthetic",
+      "detail": "Not present in Employee.csv; generated (Valid From = seeded random date in 2013-2015, Valid To = 9999-12-31 23:59:59) so the '####' corruption has something to hit."
+    },
+    {
+      "item": "Exchange rate data",
+      "status": "not present",
+      "detail": "None of the 8 files contains exchange rates, so the GBP/EUR month gaps and missing-USD-rows corruption (B4) was NOT applied. Add the file and a B4 step if you need it."
+    },
+    {
+      "item": "City / State_Province key-0 row",
+      "status": "not present",
+      "detail": "Neither file has a key-0 Unknown row, so there is nothing to remove (B3 applied to Customer, Stock_Item and Employee only)."
+    },
+    {
+      "item": "Date fiscal columns",
+      "status": "not present",
+      "detail": "Date.csv has no fiscal-year columns; the November-1 fiscal calendar must be derived downstream (the corruption B5 only damages the calendar itself)."
+    }
+  ],
+  "totals": {
+    "corruption_entries": 54,
+    "fields_affected": 152667,
+    "row_level_events": 4684,
+    "cell_log_rows": 157357
+  },
+  "note": "intended_remediation: Part 1 -> Python, Part 2 -> Power Query. No cleaning code is included in this script."
+}
